@@ -1,0 +1,107 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "iteration": 1714900047000,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "CPU Overall (%)",
+      "id": 1,
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT ts AS time, cpu_overall AS value FROM system_metrics ORDER BY ts;",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "heatmap",
+      "title": "CPU Per Core Heatmap",
+      "id": 2,
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT ts AS time, jsonb_array_elements_text(cpu_per_core)::float AS value FROM system_metrics ORDER BY ts;",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Memory Usage (%)",
+      "id": 3,
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT ts AS time, (memory->>'percent')::float AS value FROM system_metrics ORDER BY ts;",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Disk Usage (%)",
+      "id": 4,
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT ts AS time, (disk->>'percent')::float AS value FROM system_metrics ORDER BY ts;",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Network Throughput (bytes/sec)",
+      "id": 5,
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT ts AS time, (network->>'bytes_recv_per_sec')::float AS recv, (network->>'bytes_sent_per_sec')::float AS sent FROM system_metrics ORDER BY ts;",
+          "format": "table",
+          "refId": "A"
+        }
+      ]
+    }
+  ],
+  "refresh": "1s",
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": ["monitoring", "system", "realtime"],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Real-Time System Monitoring Dashboard",
+  "version": 1
+}

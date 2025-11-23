@@ -1,5 +1,5 @@
-from db import database
-from queries import LATEST_METRIC_QUERY, RANGE_QUERY
+from backend.db import database
+from backend.queries import LATEST_METRIC_QUERY, RANGE_QUERY
 import json
 
 

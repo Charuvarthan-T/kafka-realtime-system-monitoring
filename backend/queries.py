@@ -12,14 +12,8 @@ LIMIT 1;
 """
 
 RANGE_QUERY = """
-SELECT
-    ts,
-    cpu_overall,
-    cpu_per_core,
-    memory,
-    disk,
-    network
+SELECT *
 FROM system_metrics
-WHERE ts >= NOW() - INTERVAL :minutes || ' minutes'
-ORDER BY ts ASC;
+WHERE ts >= NOW() - (INTERVAL '1 minute' * :minutes)
+ORDER BY ts;
 """

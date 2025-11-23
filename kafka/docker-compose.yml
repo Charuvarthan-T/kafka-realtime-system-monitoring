@@ -1,7 +1,5 @@
 # version: '3.8'   # Docker Compose file format version.
 
-services:        # We are defining TWO services to run:
-
   zookeeper:     # 1. Zookeeper service
     image: confluentinc/cp-zookeeper:7.5.0   # Official Zookeeper image
     container_name: zookeeper

@@ -91,9 +91,9 @@ def run():
                             Json(metrics)
                         )
                     )
-                    print("✓ INSERTED ROW")
+                    print("INSERTED ROW")
                 except Exception as e:
-                    print("❌ DB INSERT ERROR:", e)
+                    print("DB INSERT ERROR:",e)
                     raise   # Important — stops hiding DB errors
 
             time.sleep(0.1)
